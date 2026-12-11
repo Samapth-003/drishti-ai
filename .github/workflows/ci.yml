@@ -25,7 +25,8 @@ jobs:
       - run: git diff --exit-code -- src/
 
   browser-fixture:
-    runs-on: ubuntu-latest
+    # Run with the Chromium sandbox enabled on a supported runner.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,3 +37,9 @@ jobs:
       - run: python -m unittest discover -s tests -p test_browser.py -v
         env:
           DRISHTI_TEST_BROWSER: '1'
+      - name: Diagnose the sandboxed browser on failure
+        if: failure()
+        env:
+          DEBUG: 'pw:browser'
+        run: |
+          python -c "from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(headless=True, chromium_sandbox=True); b.close(); p.stop()"
