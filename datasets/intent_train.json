@@ -1,0 +1,480 @@
+[
+  {
+    "instruction": "return the headline",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "find the title of this page",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "what is this article called",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "show its heading",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "give me the document title",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "extract the news headline",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "identify the report name",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "name of the article",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "main heading on this page",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "the headline text",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "what title did the author use",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "which heading introduces the story",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "extract the summary",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "what is the abstract",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "show the description",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "brief overview of the report",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "extract its synopsis",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "tell me the short description",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "give me an overview",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "what does the abstract say",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "the page summary please",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "find a concise synopsis",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "retrieve the article description",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "is there a summary of this notice",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "when was it published",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "give me the publication date",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "show the publication time",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "what day was the article released",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "the release date please",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "find its published timestamp",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "date of publication",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when did this report come out",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "which day was the notice issued",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "extract date published",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "original posting time",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "publication timestamp with timezone",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "extract the passages",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "show relevant paragraphs",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "give me the text excerpts",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "find quotes about the announcement",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "which paragraphs mention maintenance",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "show sentences from the body",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "retrieve matching passages",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "extract the supporting quote",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "find excerpts in the text",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "what does the article say about rainfall",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "give me the relevant body text",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "where is the supporting passage",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "show the tables",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "extract tabular data",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "return rows and columns",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "find the table on this page",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "which figures are in the grid",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "give me the data rows",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "extract every table cell",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "report the column values",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "copy the schedule table",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "what does the tabulated breakdown show",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "find the spreadsheet-like grid",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "list the table rows",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "send an email",
+    "fields": []
+  },
+  {
+    "instruction": "buy shares for me",
+    "fields": []
+  },
+  {
+    "instruction": "turn off notifications",
+    "fields": []
+  },
+  {
+    "instruction": "download a video",
+    "fields": []
+  },
+  {
+    "instruction": "translate this into French",
+    "fields": []
+  },
+  {
+    "instruction": "change my password",
+    "fields": []
+  },
+  {
+    "instruction": "what is tomorrow's weather",
+    "fields": []
+  },
+  {
+    "instruction": "predict the next election",
+    "fields": []
+  },
+  {
+    "instruction": "write a poem",
+    "fields": []
+  },
+  {
+    "instruction": "calculate a moving average",
+    "fields": []
+  },
+  {
+    "instruction": "sign in to my account",
+    "fields": []
+  },
+  {
+    "instruction": "make a reservation",
+    "fields": []
+  },
+  {
+    "instruction": "get the headline and the abstract",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "return its title plus the description",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "publication date and article name",
+    "fields": [
+      "publication_timestamp",
+      "title"
+    ]
+  },
+  {
+    "instruction": "when was it published and what is its headline",
+    "fields": [
+      "publication_timestamp",
+      "title"
+    ]
+  },
+  {
+    "instruction": "extract paragraphs and the table rows",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "show quotes alongside tabular data",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "overview and publication time",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "give a synopsis and its release date",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "headline and columns",
+    "fields": [
+      "title",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "document title plus data rows",
+    "fields": [
+      "title",
+      "tables"
+    ]
+  }
+]

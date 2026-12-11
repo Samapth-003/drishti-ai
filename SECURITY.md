@@ -13,3 +13,7 @@ sensitive request data.
 
 Use the local tool in a trusted process. A public server would require its
 own enforced egress restrictions, quotas and use of a hard execution deadline.
+
+## Version 0.2.0
+
+The API uses an operator bearer token and exposes URL inputs only. Remote inputs enter the same policy pipeline as CLI URL inputs. Domain-wide rate coordination and a hard deadline spanning DNS remain open. Configure service ingress limits, quotas and policy-enforced network egress before public use. The model selects from a fixed schema. Website and recalled navigation content cannot define executable instructions. The experimental browser entry point accepts a trusted local snapshot and requires sandboxed Chromium. Source query strings are retained in output and in an enabled journal. Use credential-free URLs.

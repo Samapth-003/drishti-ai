@@ -13,10 +13,15 @@ def main():
     source.add_argument("--file", help="Path to a UTF-8 HTML file")
     source.add_argument("--url", help="Public HTTPS page")
     parser.add_argument("--query", default="", help="Words or a request used to rank passages and filter tables")
-    parser.add_argument("--field", dest="fields", action="append", choices=FIELDS, help="Select a field (repeatable)")
+    planner = parser.add_mutually_exclusive_group()
+    planner.add_argument("--instruction", help="Infer the requested output fields using the bundled model")
+    planner.add_argument("--field", dest="fields", action="append", choices=FIELDS, help="Select a field (repeatable)")
+    parser.add_argument("--render-local", action="store_true", help="Render trusted local HTML if fields are missing")
+    parser.add_argument("--state", help="SQLite observations database")
     args = parser.parse_args()
     try:
-        result = extract(url=args.url, file=args.file, fields=args.fields or FIELDS, query=args.query)
+        from .observations import Observations
+        result = extract(observations=Observations(args.state) if args.state else None, render_local=args.render_local, url=args.url, file=args.file, fields=args.fields, instruction=args.instruction, query=args.query)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, ensure_ascii=True))

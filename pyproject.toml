@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "drishti-ai"
-version = "0.1.0"
+version = "0.2.0"
 description = "Static web extraction with source evidence"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -16,3 +16,12 @@ drishti = "drishti.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+drishti = ["models/*.json"]
+
+[project.optional-dependencies]
+api = ["pydantic>=2.7,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]
+documents = ["pypdf>=6,<7"]
+integration = ["httpx>=0.27,<1"]
+browser = ["playwright>=1.50,<2"]

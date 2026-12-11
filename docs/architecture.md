@@ -1,5 +1,7 @@
 # DRISHTI design and requirements
 
+This section records the 0.1.0 foundation. The current extensions and v1 REST contracts follow in [models.md](models.md).
+
 The 0.1.0 requirement is a reproducible CLI and SDK for one static HTML input.
 Every returned field needs at least one evidence record. Missing fields remain
 explicit. Network retrieval must check the chosen URL and resolved addresses

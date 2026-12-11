@@ -2,8 +2,8 @@
 
 | Milestone | State | Acceptance |
 |---|---|---|
-| Static acquisition and extraction | Verified on Linux | Package installs, CLI and SDK return fixture values with evidence, missing fields and HTTPS policy tests work |
-| Browser renderer and discovery | Planned | Render a controlled JavaScript fixture and navigate permitted links within explicit budgets |
-| Documents, change detection and strategy reuse | Planned | Add evidence positions for non-HTML inputs, compare versions, test previously learned selectors and fallback behavior |
-| REST and optional SMRITI integration | Planned | Version response contract, pass idempotent ingestion and fallback tests |
-| Broader evaluation and release | Planned | Test supported sites and compute precision, recall, duplicate detection and navigation metrics on held-out data |
+| Static engine + trained planner | Verified on fixtures | Exact source spans and deterministic retraining |
+| Document extraction, navigation and state | Verified on fixtures | Evidence locations and stale route recovery |
+| Scoped API and memory bridge | Verified locally | Loopback replay, reuse and service outage |
+| JS browser milestone | Blocked | Run the real inline-JS test with sandboxed Chromium |
+| Independent evaluation and release | Open | Broader sources, 95% duplicate F1, unsupported-request evaluation, Windows ARM64 and hosted CI |

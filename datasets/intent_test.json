@@ -1,0 +1,140 @@
+[
+  {
+    "instruction": "what title is printed at the top",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "please copy its headline",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "name this article",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "does this document provide an abstract",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "retrieve the short synopsis",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "give an outline of this announcement",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "which day did this story come out",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "copy the published timestamp from the notice",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when was the bulletin first posted",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "give supporting excerpts about freight",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "which paragraphs discuss power consumption",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "quote the relevant sentence",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "read out the rows in the comparison grid",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "give me its tabular breakdown",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "extract the numeric columns",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "list both the article headline and its synopsis",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "I need the title plus the release date",
+    "fields": [
+      "title",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "show the relevant paragraphs and table cells",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "supply an abstract and original posting time",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "reserve a train ticket",
+    "fields": []
+  },
+  {
+    "instruction": "compute a checksum",
+    "fields": []
+  },
+  {
+    "instruction": "subscribe me to this publication",
+    "fields": []
+  },
+  {
+    "instruction": "what color is the banner",
+    "fields": []
+  },
+  {
+    "instruction": "forward this document to my manager",
+    "fields": []
+  }
+]

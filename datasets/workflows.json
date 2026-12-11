@@ -1,0 +1,105 @@
+{
+  "pages": {
+    "/": "<a href=\"/bulletin-0\">fuel imports</a><a href=\"/bulletin-1\">river height</a><a href=\"/bulletin-2\">clinic hours</a><a href=\"/bulletin-3\">switchgear inspection</a><a href=\"/bulletin-4\">vessel arrivals</a><a href=\"/bulletin-5\">parcel delivery</a>",
+    "/bulletin-0": "<p>Fuel imports details follow in the May circular.</p>",
+    "/bulletin-1": "<p>River height details follow in the May circular.</p>",
+    "/bulletin-2": "<p>Clinic hours details follow in the May circular.</p>",
+    "/bulletin-3": "<p>Switchgear inspection details follow in the May circular.</p>",
+    "/bulletin-4": "<p>Vessel arrivals details follow in the May circular.</p>",
+    "/bulletin-5": "<p>Parcel delivery details follow in the May circular.</p>"
+  },
+  "tasks": [
+    {
+      "topic": "fuel imports",
+      "target": "/bulletin-0",
+      "budget": 2
+    },
+    {
+      "topic": "river height",
+      "target": "/bulletin-1",
+      "budget": 2
+    },
+    {
+      "topic": "clinic hours",
+      "target": "/bulletin-2",
+      "budget": 2
+    },
+    {
+      "topic": "switchgear inspection",
+      "target": "/bulletin-3",
+      "budget": 2
+    },
+    {
+      "topic": "vessel arrivals",
+      "target": "/bulletin-4",
+      "budget": 2
+    },
+    {
+      "topic": "parcel delivery",
+      "target": "/bulletin-5",
+      "budget": 2
+    }
+  ],
+  "pairs": [
+    {
+      "a": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "b": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "duplicate": true
+    },
+    {
+      "a": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the southern yard.",
+      "b": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the southern yard.",
+      "duplicate": true
+    },
+    {
+      "a": "A municipal team painted the library doors white in preparation for the book festival.",
+      "b": "A municipal team painted the library doors white in preparation for the book festival.",
+      "duplicate": true
+    },
+    {
+      "a": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "b": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey. Archive copy.",
+      "duplicate": true
+    },
+    {
+      "a": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the southern yard.",
+      "b": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the western yard.",
+      "duplicate": true
+    },
+    {
+      "a": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "b": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect soil samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "duplicate": true
+    },
+    {
+      "a": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "b": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the southern yard.",
+      "duplicate": false
+    },
+    {
+      "a": "Freight operations at the central depot run every weekday through the winter months. The revised schedule includes late departures, extra loading staff, updated weight checks and a signed manifest for each truck leaving the southern yard.",
+      "b": "A municipal team painted the library doors white in preparation for the book festival.",
+      "duplicate": false
+    },
+    {
+      "a": "The coastal survey team will visit each station along the eastern channel during the second week of May. The inspectors will record water levels, collect sediment samples, verify instrument serial numbers and submit a signed report to the regional office before the next scheduled survey.",
+      "b": "A municipal team painted the library doors white in preparation for the book festival.",
+      "duplicate": false
+    },
+    {
+      "a": "Main gate open.",
+      "b": "Side gate closed.",
+      "duplicate": false
+    },
+    {
+      "a": "Water report for Monday.",
+      "b": "Airport report for Tuesday.",
+      "duplicate": false
+    },
+    {
+      "a": "Depot fire drill scheduled for Tuesday morning.",
+      "b": "Tuesday morning rail strike affects the depot.",
+      "duplicate": false
+    }
+  ]
+}

@@ -17,6 +17,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - run: python -m pip install ".[api,documents,integration,browser]"
       - run: drishti --help
       - run: python -m unittest discover -s tests -v
+      - run: python benchmarks/model_eval.py
+      - run: python scripts/train.py
+      - run: git diff --exit-code -- src/
+
+  browser-fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[browser]"
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python -m unittest discover -s tests -p test_browser.py -v
+        env:
+          DRISHTI_TEST_BROWSER: '1'

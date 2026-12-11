@@ -9,6 +9,8 @@ from time import monotonic
 from uuid import uuid4
 
 from .html import FIELDS, extract_fields
+from .documents import extract_document
+from .intent import plan
 from .policy import MAX_BYTES, ExtractionError, canonical_url, fetch_html
 
 
@@ -25,16 +27,23 @@ def _decode(body, content_type):
         raise ExtractionError("unsupported_charset", "The HTML could not be decoded using its declared charset.") from error
 
 
-def extract(*, url=None, file=None, query="", fields=FIELDS):
+def extract(*, url=None, file=None, query="", fields=None, instruction=None, observations=None, memory=None, render_local=False):
     """Return the versioned result dictionary for exactly one URL or local HTML file."""
-    fields = tuple(dict.fromkeys(fields))
+    if render_local and (file is None or Path(file).suffix.lower() not in {".html",".htm"}):
+        raise ValueError("Browser rendering accepts a trusted local HTML snapshot.")
+    if instruction is not None and fields is not None:
+        raise ValueError("Provide either an instruction or an explicit field list.")
+    planned = plan(instruction) if instruction is not None else None
+    fields = tuple(dict.fromkeys(FIELDS if fields is None else fields))
     if (url is None) == (file is None):
         raise ValueError("Specify one of url or file.")
     if not fields or any(name not in FIELDS for name in fields):
         raise ValueError(f"Select at least one supported field from {', '.join(FIELDS)}.")
-    if len(query) > 1000:
+    if not isinstance(query,str) or len(query) > 1000:
         raise ValueError("The search query exceeds 1000 characters.")
 
+    if planned is not None:
+        fields = tuple(planned)
     start = monotonic()
     result = {
         "schema_version": 1,
@@ -55,27 +64,55 @@ def extract(*, url=None, file=None, query="", fields=FIELDS):
         "steps": ["request_validated"],
     }
     try:
+        if planned is not None:
+            result["plan"] = {"model": "intent-v1", "fields": planned}
+            result["steps"].append("instruction_interpreted")
+            if not planned:
+                raise ExtractionError("unsupported_instruction", "The planner could not identify a supported field.")
         if url is not None:
             result["requested_url"] = canonical_url(url)
             result["steps"].append("access_policy_started")
-            source, body, content_type = fetch_html(result["requested_url"])
+            source, body, content_type = fetch_html(result["requested_url"], documents=True)
         else:
             path = Path(file).resolve()
-            if path.suffix.lower() not in {".html", ".htm"}:
-                raise ExtractionError("unsupported_file", "Select a local .html or .htm file.")
+            media_types = {".html":"text/html",".htm":"text/html",".csv":"text/csv",
+                           ".json":"application/json",".pdf":"application/pdf"}
+            if path.suffix.lower() not in media_types:
+                raise ExtractionError("unsupported_file", "Use an HTML, CSV, JSON or PDF document.")
             if not path.is_file():
                 raise ExtractionError("file_unavailable", "The local HTML file is unavailable.")
             with path.open("rb") as stream:
                 body = stream.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
                 raise ExtractionError("response_too_large", f"The HTML exceeds {MAX_BYTES} bytes.")
-            source, content_type = path.as_uri(), "text/html; charset=utf-8-sig"
+            source, content_type = path.as_uri(), media_types[path.suffix.lower()]
 
         result["source_url"] = source
         result["retrieved_at"] = datetime.now(timezone.utc).isoformat()
         result["sha256"] = hashlib.sha256(body).hexdigest()
-        result["steps"].append("html_retrieved")
-        data, evidence = extract_fields(_decode(body, content_type), query, fields)
+        media = content_type.partition(";")[0].strip().lower()
+        html = None
+        if media in {"text/html","application/xhtml+xml"}:
+            result["steps"].append("html_retrieved")
+            html = _decode(body, content_type)
+            data, evidence = extract_fields(html, query, fields)
+            if render_local and any(f not in data for f in fields):
+                from .browser import render
+                try:
+                    html = render(html)
+                except ExtractionError as error:
+                    if not data:
+                        raise
+                    result["render_error"] = {"code":error.code,"message":str(error)}
+                else:
+                    data, evidence = extract_fields(html, query, fields)
+                    result["method"] = "local_rendered_dom"
+                    result["rendered_sha256"] = hashlib.sha256(html.encode()).hexdigest()
+                    result["steps"].append("rendered_offline")
+        else:
+            result["method"] = ("https_" if url else "local_") + media.split("/")[-1]
+            result["steps"].append("document_retrieved")
+            data,evidence = extract_document(body,media,query,fields)
         result["steps"].append("fields_extracted")
         if set(data) != {item["field"] for item in evidence}:
             raise ExtractionError("invalid_evidence", "The extraction failed its evidence check.")
@@ -85,6 +122,8 @@ def extract(*, url=None, file=None, query="", fields=FIELDS):
         result["missing_fields"] = missing
         result["validation_status"] = "missing" if not data else "partial" if missing else "complete"
         result["steps"].append("evidence_checked")
+        if observations is not None and html is not None:
+            observations.record(result, html)
     except (ExtractionError, OSError, RuntimeError) as error:
         if isinstance(error, ExtractionError):
             code, message = error.code, str(error)
@@ -94,4 +133,8 @@ def extract(*, url=None, file=None, query="", fields=FIELDS):
         result["validation_status"] = "error"
         result["steps"].append("extraction_failed")
     result["duration_ms"] = round((monotonic() - start) * 1000, 3)
+    if observations is not None:
+        observations.audit(result, fields)
+    if memory is not None:
+        result["memory"] = memory.remember(result)
     return result

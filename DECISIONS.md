@@ -9,3 +9,9 @@
   deterministic boundaries without hitting arbitrary sites.
 - Use MIT for this source release. Runtime code uses the Python standard
   library. Fixture documents were authored for this project.
+
+## Model development build
+
+Use independent native-Python logistic classifiers so a Windows laptop can infer and refit the planner without binary ML dependencies. Field names and content queries remain separate. Store experience in SQLite and transmit optional memory through a versioned, authenticated interface. Use a bounded subprocess for Linux PDF parsing. Keep browser execution experimental until its real integration test passes.
+
+Retain the existing MIT license for project code, authored fixtures and trained parameters. The core wheel contains project files and uses the Python standard library. Optional dependencies are installed separately. Installed distribution metadata identifies FastAPI and Pydantic as MIT, Uvicorn as BSD-3-Clause and HTTPX as BSD. The optional pypdf parser is BSD-3-Clause and Playwright is Apache-2.0. Chromium is downloaded separately.

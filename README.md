@@ -1,8 +1,14 @@
 # DRISHTI AI
 
-DRISHTI 0.1.0 extracts structured information from static HTML. It reports
-matched source text, DOM locators, and missing fields in JSON. It runs on
-Python 3.12 or newer and uses the standard library at runtime.
+DRISHTI maps an English instruction to a field schema, extracts supported values and returns their source locations. The core CLI and trained model run offline on Python 3.12+. An HTTPS source uses the access policy described below.
+
+```powershell
+.\run.cmd --file datasets/notice.html --instruction "headline and publication date"
+```
+
+The included wheel installs without a compiler, model download or paid API. For the optional HTTP service install `.[api]`; for Linux PDF support install `.[documents]` in the activated environment. The experimental local browser adapter uses `.[browser]` plus `python -m playwright install chromium --only-shell`. The Chromium acceptance test remains open.
+
+[Model, capabilities, API and integration](docs/models.md) · [Measured results](BENCHMARKS.md) · [Known issues](KNOWN_ISSUES.md)
 
 ## Run in VS Code
 
@@ -66,3 +72,21 @@ docker run --rm drishti-ai --url https://example.com/ --field title
 - Quote paths with spaces. Use a UTF-8 `.html` file for the offline command.
 - For a failed or partial URL extraction, inspect `error`, `missing_fields`
   and `steps` in the output. Some sites need a browser or restrict crawl access.
+
+## Offline wheel install and evaluation
+
+From the extracted project folder in PowerShell:
+
+```powershell
+py -3 -m venv .venv
+$wheel = (Get-ChildItem dist/*.whl).FullName
+.\.venv\Scripts\python.exe -m pip install --no-index $wheel
+.\.venv\Scripts\python.exe scripts/check.py
+.\.venv\Scripts\python.exe benchmarks/model_eval.py
+```
+
+Run `python scripts/train.py` from this project to refit the included parameters. Reinstall the project or use its source tree after retraining. Use `python scripts/line_profile.py` to reproduce the stdlib line-execution measurement. Model tests check deterministic retraining. The automated results are from Linux x86-64. Windows and ARM64 have separate validation gates.
+
+The downloadable source snapshot is a development build based on `Samapth-003/drishti-ai` at `9a1bc4aa75cae004646ce6dd884c554b65fb5caa`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
+
+The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b model-development repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.

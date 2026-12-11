@@ -6,8 +6,8 @@ import ipaddress
 import re
 import socket
 import ssl
-from time import monotonic
-from urllib.parse import quote, urljoin, urlsplit, urlunsplit
+from time import monotonic, sleep
+from urllib.parse import parse_qsl, quote, urljoin, urlsplit, urlunsplit
 
 
 USER_AGENT = "DrishtiAI"
@@ -42,7 +42,7 @@ def public_address(value):
 
 
 def canonical_url(value):
-    if not value or re.search(r"[\x00-\x20\x7f\\]", value):
+    if not isinstance(value,str) or not value or len(value)>4096 or re.search(r"[\x00-\x20\x7f\\]", value):
         raise ExtractionError("invalid_url", "Provide an HTTPS URL without spaces or control characters.")
     try:
         parts = urlsplit(value)
@@ -53,6 +53,9 @@ def canonical_url(value):
 
     if parts.scheme != "https" or port not in (443, None) or "@" in parts.netloc:
         raise ExtractionError("invalid_url", "Use HTTPS on port 443 with no URL credentials.")
+    sensitive = {"access_token","api_key","apikey","authorization","password","secret","token","x-amz-signature"}
+    if any(k.casefold() in sensitive for k,_ in parse_qsl(parts.query,keep_blank_values=True)):
+        raise ExtractionError("invalid_url","Credential-bearing query parameters are unsupported.")
     if len(host) > 253 or not all(DNS_LABEL.fullmatch(x) for x in host.split(".")):
         raise ExtractionError("blocked_host", "Use a public DNS hostname.")
     if "." not in host or not host.rsplit(".", 1)[-1][0].isalpha():
@@ -223,7 +226,16 @@ def _matches(pattern, target, anchored):
     return anchored or not last or target.find(last, index) != -1
 
 
-def fetch_html(url, transport=request):
+def fetch_with_retry(url, limit, transport=request, pause=sleep):
+    """Retry temporary service/gateway errors. A server rate directive ends the attempt."""
+    for attempt in range(3):
+        response = transport(url,limit)
+        if response.status not in (502,503,504) or "retry-after" in response.headers or attempt==2:
+            return response
+        pause(0.15*2**attempt)
+
+
+def fetch_html(url, transport=fetch_with_retry, *, documents=False):
     url = canonical_url(url)
     hostname = urlsplit(url).hostname
     robots_url = urljoin(url, "/robots.txt")
@@ -252,7 +264,10 @@ def fetch_html(url, transport=request):
         if response.status != 200:
             raise ExtractionError("http_status", f"The website returned HTTP {response.status}.")
         content_type = response.headers.get("content-type", "")
-        if content_type.split(";", 1)[0].strip().lower() not in {"text/html", "application/xhtml+xml"}:
+        accepted = {"text/html", "application/xhtml+xml"}
+        if documents:
+            accepted.update({"text/csv","application/json","application/pdf"})
+        if content_type.split(";", 1)[0].strip().lower() not in accepted:
             raise ExtractionError("unsupported_content_type", "The response is not HTML.")
         return url, response.body, content_type
     raise ExtractionError("redirect_limit", "The website exceeded the redirect limit.")

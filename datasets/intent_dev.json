@@ -1,0 +1,88 @@
+[
+  {
+    "instruction": "which headline appears here",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "please display the report title",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "return an overview of the findings",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "give the abstract if available",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "what is the original release date",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when did they publish the story",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "any supporting paragraphs",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "return excerpts related to transit",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "extract the financial tables",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "which rows does the grid contain",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "extract the headline and publication time",
+    "fields": [
+      "title",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "show the description and the tables",
+    "fields": [
+      "summary",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "rotate my screen",
+    "fields": []
+  },
+  {
+    "instruction": "order a taxi",
+    "fields": []
+  },
+  {
+    "instruction": "calculate the square root",
+    "fields": []
+  }
+]

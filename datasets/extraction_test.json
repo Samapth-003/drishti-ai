@@ -1,0 +1,235 @@
+[
+  {
+    "html": "<title>Tide windows</title><meta name=\"description\" content=\"Harbour timetable\">",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Tide windows",
+      "summary": "Harbour timetable"
+    },
+    "source_spans": {
+      "title": [
+        "Tide windows"
+      ],
+      "summary": [
+        "Harbour timetable"
+      ]
+    }
+  },
+  {
+    "html": "<article><h1>Consumer prices</h1><time itemprop=\"datePublished\" datetime=\"2025-01-03\"></time></article>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Consumer prices",
+      "publication_timestamp": "2025-01-03"
+    },
+    "source_spans": {
+      "title": [
+        "Consumer prices"
+      ],
+      "publication_timestamp": [
+        "2025-01-03"
+      ]
+    }
+  },
+  {
+    "html": "<h1>Railway bulletin</h1><time datetime=\"2025-02-04\">Revised</time>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Railway bulletin"
+    },
+    "source_spans": {
+      "title": [
+        "Railway bulletin"
+      ]
+    }
+  },
+  {
+    "html": "<style>.no{}</style><script>bad</script><p hidden>Redacted</p>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {},
+    "source_spans": {}
+  },
+  {
+    "html": "<meta property=\"og:description\" content=\"Interim report\"><title>Transit &amp; freight</title>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Transit & freight",
+      "summary": "Interim report"
+    },
+    "source_spans": {
+      "title": [
+        "Transit & freight"
+      ],
+      "summary": [
+        "Interim report"
+      ]
+    }
+  },
+  {
+    "html": "<table><tr><th>Zone<th>Total<tr><td>West<td>14</table>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "tables": [
+        [
+          [
+            "Zone",
+            "Total"
+          ],
+          [
+            "West",
+            "14"
+          ]
+        ]
+      ]
+    },
+    "source_spans": {
+      "tables": [
+        "Zone",
+        "Total",
+        "West",
+        "14"
+      ]
+    }
+  },
+  {
+    "html": "<table hidden><tr><td>Secret</td></tr></table><p>Market opens today.</p>",
+    "fields": [
+      "tables",
+      "passages"
+    ],
+    "query": "",
+    "expected": {
+      "passages": [
+        "Market opens today."
+      ]
+    },
+    "source_spans": {
+      "passages": [
+        "Market opens today."
+      ]
+    }
+  },
+  {
+    "html": "<time itemprop=\"datePublished\" datetime=\"2025-13-01\"></time>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {},
+    "source_spans": {}
+  },
+  {
+    "html": "<meta property=\"article:published_time\" content=\"2025-07-01T09:00:00Z\"><h1>Traffic update</h1>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Traffic update",
+      "publication_timestamp": "2025-07-01T09:00:00+00:00"
+    },
+    "source_spans": {
+      "title": [
+        "Traffic update"
+      ],
+      "publication_timestamp": [
+        "2025-07-01T09:00:00Z"
+      ]
+    }
+  },
+  {
+    "html": "<p>Flood warnings are active.</p><aside><p>Flood ads.</p></aside><p>Clinic hours changed.</p>",
+    "fields": [
+      "passages"
+    ],
+    "query": "flood",
+    "expected": {
+      "passages": [
+        "Flood warnings are active."
+      ]
+    },
+    "source_spans": {
+      "passages": [
+        "Flood warnings are active."
+      ]
+    }
+  },
+  {
+    "html": "<meta name=\"description\" content=\" \"><h1 hidden>Hidden</h1><h1>Visible</h1>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Visible"
+    },
+    "source_spans": {
+      "title": [
+        "Visible"
+      ]
+    }
+  },
+  {
+    "html": "<h1>Cold chain</h1><meta itemprop=\"dateModified\" content=\"2025-04-01\"><table><tr><td colspan=\"2\">Merged</td></tr></table>",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp",
+      "tables"
+    ],
+    "query": "",
+    "expected": {
+      "title": "Cold chain"
+    },
+    "source_spans": {
+      "title": [
+        "Cold chain"
+      ]
+    }
+  }
+]

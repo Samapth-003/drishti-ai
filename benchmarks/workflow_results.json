@@ -1,0 +1,28 @@
+{
+  "navigation": {
+    "priority": {
+      "successful": 6,
+      "tasks": 6,
+      "pages_fetched": 12
+    },
+    "breadth": {
+      "successful": 1,
+      "tasks": 6,
+      "pages_fetched": 12
+    },
+    "depth": {
+      "successful": 1,
+      "tasks": 6,
+      "pages_fetched": 12
+    }
+  },
+  "duplicates": {
+    "pairs": 12,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "tn": 6,
+    "f1": 0.9090909090909091,
+    "accuracy": 0.9166666666666666
+  }
+}
