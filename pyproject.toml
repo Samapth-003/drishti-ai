@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drishti-ai"
+version = "0.1.0"
+description = "Static web extraction with source evidence"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+drishti = "drishti.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

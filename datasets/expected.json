@@ -1,0 +1,15 @@
+[
+  {
+    "file": "notice.html",
+    "expected": {
+      "title": "River Gauge Maintenance Notice",
+      "summary": "Public notice for the east embankment gauge station.",
+      "publication_timestamp": "2026-06-12T09:30:00+05:30",
+      "tables": [[["Station", "Maintenance window"], ["East embankment", "08:00–10:30"]]]
+    }
+  },
+  {
+    "file": "sparse.html",
+    "expected": {"title": "Service Notice"}
+  }
+]

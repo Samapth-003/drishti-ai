@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DRISHTI sample",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "drishti",
+      "args": [
+        "--file",
+        "datasets/notice.html",
+        "--query",
+        "maintenance schedule"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}
