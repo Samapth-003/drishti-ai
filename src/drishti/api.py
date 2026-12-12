@@ -35,7 +35,7 @@ def create_app(token=None):
         scheme,_,value=authorization.partition(" ")
         if scheme.lower()!="bearer" or not hmac.compare_digest(expected,hashlib.sha256(value.encode()).digest()):
             raise HTTPException(401,"Valid bearer token required.")
-    app=FastAPI(title="DRISHTI",version="0.2.0",dependencies=[Depends(auth)])
+    app=FastAPI(title="DRISHTI",version="0.3.0",dependencies=[Depends(auth)])
     from .policy import ExtractionError
 
     @app.post("/v1/extract")

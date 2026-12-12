@@ -42,3 +42,18 @@ def plan(instruction):
     if not isinstance(instruction, str) or not 0 < len(instruction.strip()) or len(instruction) > 1000:
         raise ValueError("Use an instruction of 1 to 1000 characters.")
     return select(model(), instruction)
+
+
+_TOPIC = re.compile(
+    r"\b(?:passages?|paragraphs?|excerpts?|sentences?|quotes?|tables?|rows?)\s+"
+    r"(?:about|on|concerning|mentioning|related to|that mention|which mention)\s+(.+)",
+    re.IGNORECASE,
+)
+
+
+def topic(instruction, fields):
+    """Extract a simple topic only from a request for text or a table."""
+    if not {"passages", "tables"}.intersection(fields):
+        return ""
+    match = _TOPIC.search(instruction)
+    return match[1].strip(" ?.!,") if match else ""

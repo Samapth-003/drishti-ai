@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from html.parser import HTMLParser
+import json
 from math import sqrt
 import re
 
@@ -81,14 +82,14 @@ def elements(element, *, exclude=frozenset()):
             yield from elements(child, exclude=exclude)
 
 
-def _text(element):
+def _text(element, *, exclude=frozenset()):
     def parts(node):
         for child in node.children:
             if isinstance(child, str):
                 yield child
             elif child.tag == "br":
                 yield " "
-            elif not child.hidden:
+            elif not child.hidden and child.tag not in exclude:
                 if child.tag in PASSAGES:
                     yield " "
                 yield from parts(child)
@@ -110,7 +111,7 @@ def _timestamp(raw):
         if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", candidate):
             return date.fromisoformat(candidate).isoformat()
         if re.fullmatch(
-            r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]{1,6})?)?(?:Z|[+-][0-9]{2}:[0-9]{2})",
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]{1,6})?)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
             candidate,
         ):
             return datetime.fromisoformat(candidate).isoformat()
@@ -190,6 +191,75 @@ def extract_fields(html, query, fields):
     document = Document()
     document.feed(html)
     document.close()
+    return fields_from_document(document, query, fields)
+
+
+def _linked_scripts(parent):
+    for node in parent.children:
+        if not isinstance(node, Element):
+            continue
+        if node.tag == "script" and _meta(node, "type", "application/ld+json"):
+            yield node
+        elif not node.hidden:
+            yield from _linked_scripts(node)
+
+
+def _unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate structured property")
+    return obj
+
+
+def _article_metadata(document, fields):
+    """Read one unambiguous article object as data, without following external contexts."""
+    article = None
+    for script in _linked_scripts(document.root):
+        raw = "".join(part for part in script.children if isinstance(part, str))
+        if len(raw) > 256_000:
+            continue
+        try:
+            block = json.loads(raw, object_pairs_hook=_unique_object)
+        except (ValueError, RecursionError):
+            continue
+        if isinstance(block, dict) and isinstance(block.get("@graph"), list):
+            objects = [(f"/@graph/{i}", row) for i, row in enumerate(block["@graph"])]
+        elif isinstance(block, list):
+            objects = [(f"/{i}", row) for i, row in enumerate(block)]
+        else:
+            objects = [("", block)]
+        for prefix, row in objects:
+            if not isinstance(row, dict):
+                continue
+            types = row.get("@type", [])
+            if isinstance(types, str):
+                types = [types]
+            if not isinstance(types, list) or not any(
+                tag in ("Article", "NewsArticle", "BlogPosting", "Report") for tag in types
+            ):
+                continue
+            if article is not None:
+                return
+            article = script, prefix, row
+    if article is None:
+        return
+    script, prefix, row = article
+    properties = {"title":"headline", "summary":"description", "publication_timestamp":"datePublished"}
+    for name in fields:
+        prop = properties[name]
+        raw = row.get(prop)
+        if not isinstance(raw, str) or not raw.strip() or len(raw) > 1000:
+            continue
+        try:
+            raw.encode("utf-8")
+        except UnicodeError:
+            continue
+        value = _timestamp(raw) if name == "publication_timestamp" else raw.strip()
+        if value:
+            yield name, value, _evidence(name, script, raw, json_pointer=f"{prefix}/{prop}")
+
+
+def fields_from_document(document, query, fields):
     nodes = list(elements(document.root))
     content = list(elements(document.root, exclude=NAVIGATION))
     keywords = _tokens(query)
@@ -204,6 +274,11 @@ def extract_fields(html, query, fields):
         if value:
             values[field_name] = value
             evidence.extend(sources)
+    missing = [name for name in fields if name not in values and name in ("title","summary","publication_timestamp")]
+    if missing:
+        for name, value, source in _article_metadata(document, missing):
+            values[name] = value
+            evidence.append(source)
     return values, evidence
 
 

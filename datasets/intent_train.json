@@ -476,5 +476,489 @@
       "title",
       "tables"
     ]
+  },
+  {
+    "instruction": "page heading",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "article headline",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "headline",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "report title",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "how is the story titled",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "return the main heading above this text",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "name of the report please",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "what do they call the document",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "a quick outline",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "short abstract",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "outline the report",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "show its outline",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "description",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "summary",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "give a brief synopsis of the document",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "please supply its overview",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "what is the gist of the notice",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "published date",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "look up the issue date",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "release time",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when did the author post this document",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "posting date and time",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "tell me when the article went live",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "date issued",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when was the page posted",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "which date did they publish it",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "original timestamp",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "passages",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "paragraphs",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "quoted material",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "copy the excerpt",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "a sentence about domestic demand",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "show the paragraphs about operations",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "relevant sentences",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "which sections mention steel",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "give me a quotation",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "tabular figures",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "table",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "the grid",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "list all rows",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "copy the data columns",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "financial tables",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "table entries for last quarter",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "display a row of figures",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "report title and summary",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "the heading along with an outline",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "show me the headline and description",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "date published and headline",
+    "fields": [
+      "title",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "show title with posting time",
+    "fields": [
+      "title",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "what is the heading and original release date",
+    "fields": [
+      "title",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "show both the publication date and summary",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "return overview together with issue date",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "article title and description and the date posted",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "give the headline together with a brief summary and release time",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "copy both the paragraphs and rows",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "tables along with supporting excerpts",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "find title and quotes",
+    "fields": [
+      "title",
+      "passages"
+    ]
+  },
+  {
+    "instruction": "page headline and main paragraphs",
+    "fields": [
+      "title",
+      "passages"
+    ]
+  },
+  {
+    "instruction": "send it to our team",
+    "fields": []
+  },
+  {
+    "instruction": "subscribe to the newsletter",
+    "fields": []
+  },
+  {
+    "instruction": "change the font size",
+    "fields": []
+  },
+  {
+    "instruction": "join a mailing list",
+    "fields": []
+  },
+  {
+    "instruction": "forward the page to my account",
+    "fields": []
+  },
+  {
+    "instruction": "write me a new document",
+    "fields": []
+  },
+  {
+    "instruction": "what is the news author's email address",
+    "fields": []
+  },
+  {
+    "instruction": "open the homepage",
+    "fields": []
+  },
+  {
+    "instruction": "add this to my list",
+    "fields": []
+  },
+  {
+    "instruction": "buy a subscription",
+    "fields": []
+  },
+  {
+    "instruction": "sign up for this magazine",
+    "fields": []
+  },
+  {
+    "instruction": "is this article accurate",
+    "fields": []
+  },
+  {
+    "instruction": "what colour did they use",
+    "fields": []
+  },
+  {
+    "instruction": "what is the page size",
+    "fields": []
+  },
+  {
+    "instruction": "delete the publication",
+    "fields": []
+  },
+  {
+    "instruction": "copy its address",
+    "fields": []
+  },
+  {
+    "instruction": "who wrote this document",
+    "fields": []
+  },
+  {
+    "instruction": "make this page brighter",
+    "fields": []
+  },
+  {
+    "instruction": "show me an image",
+    "fields": []
+  },
+  {
+    "instruction": "send the report to a colleague",
+    "fields": []
+  },
+  {
+    "instruction": "how long is the article",
+    "fields": []
+  },
+  {
+    "instruction": "reformat this file",
+    "fields": []
+  },
+  {
+    "instruction": "write an email response",
+    "fields": []
+  },
+  {
+    "instruction": "save a screenshot of this report",
+    "fields": []
+  },
+  {
+    "instruction": "find the total cost",
+    "fields": []
+  },
+  {
+    "instruction": "please sign me up",
+    "fields": []
+  },
+  {
+    "instruction": "edit this story",
+    "fields": []
+  },
+  {
+    "instruction": "print this page",
+    "fields": []
+  },
+  {
+    "instruction": "summarize my inbox",
+    "fields": []
+  },
+  {
+    "instruction": "download the entire issue",
+    "fields": []
   }
 ]

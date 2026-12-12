@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .html import FIELDS, extract_fields
 from .documents import extract_document
-from .intent import plan
+from .intent import plan, topic
 from .policy import MAX_BYTES, ExtractionError, canonical_url, fetch_html
 
 
@@ -44,6 +44,7 @@ def extract(*, url=None, file=None, query="", fields=None, instruction=None, obs
 
     if planned is not None:
         fields = tuple(planned)
+        query = query.strip() or topic(instruction, fields)
     start = monotonic()
     result = {
         "schema_version": 1,
@@ -65,7 +66,7 @@ def extract(*, url=None, file=None, query="", fields=None, instruction=None, obs
     }
     try:
         if planned is not None:
-            result["plan"] = {"model": "intent-v1", "fields": planned}
+            result["plan"] = {"model": "intent-v2", "fields": planned, "query": query}
             result["steps"].append("instruction_interpreted")
             if not planned:
                 raise ExtractionError("unsupported_instruction", "The planner could not identify a supported field.")
@@ -80,11 +81,11 @@ def extract(*, url=None, file=None, query="", fields=None, instruction=None, obs
             if path.suffix.lower() not in media_types:
                 raise ExtractionError("unsupported_file", "Use an HTML, CSV, JSON or PDF document.")
             if not path.is_file():
-                raise ExtractionError("file_unavailable", "The local HTML file is unavailable.")
+                raise ExtractionError("file_unavailable", "The local file is unavailable.")
             with path.open("rb") as stream:
                 body = stream.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
-                raise ExtractionError("response_too_large", f"The HTML exceeds {MAX_BYTES} bytes.")
+                raise ExtractionError("response_too_large", f"The document exceeds {MAX_BYTES} bytes.")
             source, content_type = path.as_uri(), media_types[path.suffix.lower()]
 
         result["source_url"] = source
@@ -105,7 +106,13 @@ def extract(*, url=None, file=None, query="", fields=None, instruction=None, obs
                         raise
                     result["render_error"] = {"code":error.code,"message":str(error)}
                 else:
-                    data, evidence = extract_fields(html, query, fields)
+                    # Preserve the evidence for fields found before rendering.
+                    missing = [field for field in fields if field not in data]
+                    additions, rendered_evidence = extract_fields(html, query, missing)
+                    data.update(additions)
+                    for item in evidence:
+                        item["origin"] = "static"
+                    evidence.extend({**item, "origin": "rendered"} for item in rendered_evidence)
                     result["method"] = "local_rendered_dom"
                     result["rendered_sha256"] = hashlib.sha256(html.encode()).hexdigest()
                     result["steps"].append("rendered_offline")
@@ -128,7 +135,7 @@ def extract(*, url=None, file=None, query="", fields=None, instruction=None, obs
         if isinstance(error, ExtractionError):
             code, message = error.code, str(error)
         else:
-            code, message = "file_unavailable", "The local HTML file could not be read."
+            code, message = "file_unavailable", "The local file could not be read."
         result["error"] = {"code": code, "message": message}
         result["validation_status"] = "error"
         result["steps"].append("extraction_failed")

@@ -1,0 +1,198 @@
+[
+  {
+    "instruction": "What's the heading at the very top?",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "Pull the news story's title.",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "How is the page titled?",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "Read the headline of the exchange filing.",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "What overview is available for this filing?",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "Retrieve just its short description.",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "What's the gist of this release?",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "Display the page abstract in full.",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "At what time did they publish the news?",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "Give me its first publication date.",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "On which date was the press note issued?",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "Show when this was posted.",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "Extract the row and column data.",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "I need all tables from the report.",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "Pull the grid with export volumes.",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "Copy the quarterly figures from its table.",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "Can you locate paragraphs on electric vehicles?",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "Show passages related to rural lending.",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "Pull sentences which mention expenditure.",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "Read the excerpt on project delays.",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "Retrieve its title and the tables.",
+    "fields": [
+      "title",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "Get the issue date along with a short description.",
+    "fields": [
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "Please provide the headline, summary and publication date.",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "I need paragraphs and tables on transport.",
+    "fields": [
+      "passages",
+      "tables"
+    ]
+  },
+  {
+    "instruction": "Return the heading plus the matching excerpts.",
+    "fields": [
+      "title",
+      "passages"
+    ]
+  },
+  {
+    "instruction": "Make the article background dark.",
+    "fields": []
+  },
+  {
+    "instruction": "Register me for updates from this website.",
+    "fields": []
+  },
+  {
+    "instruction": "Who signed the filing?",
+    "fields": []
+  },
+  {
+    "instruction": "Buy a ticket for the event.",
+    "fields": []
+  },
+  {
+    "instruction": "Email the announcement to everyone.",
+    "fields": []
+  },
+  {
+    "instruction": "Print the PDF.",
+    "fields": []
+  },
+  {
+    "instruction": "Is this an official source?",
+    "fields": []
+  },
+  {
+    "instruction": "Translate the whole article into Hindi.",
+    "fields": []
+  },
+  {
+    "instruction": "Count how many words are here.",
+    "fields": []
+  },
+  {
+    "instruction": "Give a five-year growth forecast.",
+    "fields": []
+  }
+]

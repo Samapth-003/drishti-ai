@@ -19,7 +19,7 @@ def train():
     dev = json.loads((ROOT / "datasets/intent_dev.json").read_text(encoding="utf-8"))
     rng = random.Random(17)
     vectors = [(features(row["instruction"]), set(row["fields"])) for row in rows]
-    params = {"version": 1, "training_sha256": hashlib.sha256(train_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(), "classes": {}}
+    params = {"version": 2, "training_sha256": hashlib.sha256(train_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(), "classes": {}}
     for label in FIELDS:
         bias, weights = -1.0, defaultdict(float)
         for epoch in range(60):
@@ -41,7 +41,7 @@ def train():
             predicted += len(selected)
             expected += len(truth)
             exact += selected == truth
-        return (2*correct/(predicted+expected), exact, -abs(threshold))
+        return (exact, 2*correct/(predicted+expected), -abs(threshold))
     params["threshold"] = max((i/10 for i in range(-35, 21)), key=objective)
     return params
 

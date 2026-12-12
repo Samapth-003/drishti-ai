@@ -1,4 +1,4 @@
-# DRISHTI AI
+# DRISHTI AI 0.3.0
 
 DRISHTI maps an English instruction to a field schema, extracts supported values and returns their source locations. The core CLI and trained model run offline on Python 3.12+. An HTTPS source uses the access policy described below.
 
@@ -6,9 +6,13 @@ DRISHTI maps an English instruction to a field schema, extracts supported values
 .\run.cmd --file datasets/notice.html --instruction "headline and publication date"
 ```
 
-The included wheel installs without a compiler, model download or paid API. For the optional HTTP service install `.[api]`; for Linux PDF support install `.[documents]` in the activated environment. The experimental local browser adapter uses `.[browser]` plus `python -m playwright install chromium --only-shell`. The Chromium acceptance test remains open.
+The included wheel installs without a compiler, model download or paid API. For the optional HTTP service install `.[api]`; for Linux PDF support install `.[documents]` in the activated environment. The experimental local browser adapter uses `.[browser]` plus `python -m playwright install chromium --only-shell`. The optional real-browser test requires a sandboxed Chromium runtime.
 
 [Model, capabilities, API and integration](docs/models.md) · [Measured results](BENCHMARKS.md) · [Known issues](KNOWN_ISSUES.md)
+
+## Changes in 0.3.0
+
+The offline planner was retrained on 170 instructions. It can pick a topic out of a request such as `find paragraphs about freight`. An explicit query overrides this topic. Static fields survive a partial browser render, and a single article in JSON-LD can supply missing metadata. The journal adds numeric and negation checks when detecting near duplicates.
 
 ## Run in VS Code
 
@@ -53,7 +57,7 @@ print(result["data"])
 print(result["evidence"])
 ```
 
-Use `url=` for a public HTTPS page or `file=` for a local UTF-8 HTML file.
+Use `url=` for a public HTTPS page or `file=` for a local HTML, CSV, JSON or supported PDF file.
 Exactly one is required. See [the contract](docs/architecture.md) for supported
 fields, outcomes, evidence and access policy.
 
@@ -79,7 +83,7 @@ From the extracted project folder in PowerShell:
 
 ```powershell
 py -3 -m venv .venv
-$wheel = (Get-ChildItem dist/*.whl).FullName
+$wheel = (Get-ChildItem dist/*-0.3.0-*.whl).FullName
 .\.venv\Scripts\python.exe -m pip install --no-index $wheel
 .\.venv\Scripts\python.exe scripts/check.py
 .\.venv\Scripts\python.exe benchmarks/model_eval.py
@@ -87,6 +91,6 @@ $wheel = (Get-ChildItem dist/*.whl).FullName
 
 Run `python scripts/train.py` from this project to refit the included parameters. Reinstall the project or use its source tree after retraining. Use `python scripts/line_profile.py` to reproduce the stdlib line-execution measurement. Model tests check deterministic retraining. The automated results are from Linux x86-64. Windows and ARM64 have separate validation gates.
 
-The downloadable source snapshot is a development build based on `Samapth-003/drishti-ai` at `9a1bc4aa75cae004646ce6dd884c554b65fb5caa`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
+The downloadable source snapshot is a development build based on `Samapth-003/drishti-ai` at `42ecc4aaf1c712b5ffebd8cbcc50bb90fdbc5f1d`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
 
-The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b model-development repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.
+The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b development-0.3 repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.

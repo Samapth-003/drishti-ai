@@ -1,16 +1,16 @@
 {
   "method": "CPython line table, unittest plus non-isolated subprocesses",
-  "executed": 889,
-  "executable": 1040,
-  "fraction": 0.8548076923076923,
+  "executed": 1007,
+  "executable": 1161,
+  "fraction": 0.8673557278208441,
   "modules": {
     "drishti/__init__.py": {
       "hit": 3,
       "executable": 3
     },
     "drishti/__main__.py": {
-      "hit": 24,
-      "executable": 26
+      "hit": 27,
+      "executable": 29
     },
     "drishti/api.py": {
       "hit": 44,
@@ -29,28 +29,28 @@
       "executable": 83
     },
     "drishti/engine.py": {
-      "hit": 114,
-      "executable": 126
+      "hit": 120,
+      "executable": 132
     },
     "drishti/html.py": {
-      "hit": 178,
-      "executable": 188
+      "hit": 239,
+      "executable": 252
     },
     "drishti/intent.py": {
-      "hit": 32,
-      "executable": 32
+      "hit": 40,
+      "executable": 40
     },
     "drishti/memory.py": {
       "hit": 58,
       "executable": 68
     },
     "drishti/navigation.py": {
-      "hit": 71,
-      "executable": 80
+      "hit": 72,
+      "executable": 81
     },
     "drishti/observations.py": {
-      "hit": 72,
-      "executable": 75
+      "hit": 111,
+      "executable": 114
     },
     "drishti/pdf_worker.py": {
       "hit": 0,

@@ -33,7 +33,7 @@ class MemoryBridge:
             return None
 
     def remember(self,result):
-        event={k:result.get(k) for k in ("task_id","requested_url","source_url","sha256","method",
+        event={k:result.get(k) for k in ("task_id","requested_url","source_url","sha256","rendered_sha256","method",
                "retrieved_at","error","validation_status","change","steps","missing_fields","duration_ms")}
         evidence=[]
         for item in result.get("evidence",[])[:50]:

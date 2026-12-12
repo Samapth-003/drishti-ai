@@ -84,5 +84,134 @@
   {
     "instruction": "calculate the square root",
     "fields": []
+  },
+  {
+    "instruction": "what is the title here",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "read back the headline from this document",
+    "fields": [
+      "title"
+    ]
+  },
+  {
+    "instruction": "provide an outline of the filing",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "please display its description",
+    "fields": [
+      "summary"
+    ]
+  },
+  {
+    "instruction": "on what date did they post it",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "when was this document published",
+    "fields": [
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "list the sentences on agricultural output",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "can you extract an excerpt",
+    "fields": [
+      "passages"
+    ]
+  },
+  {
+    "instruction": "which tables are included",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "the last row of this table",
+    "fields": [
+      "tables"
+    ]
+  },
+  {
+    "instruction": "show headline and short description",
+    "fields": [
+      "title",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "give publication time and overview",
+    "fields": [
+      "publication_timestamp",
+      "summary"
+    ]
+  },
+  {
+    "instruction": "return the table and matching paragraphs",
+    "fields": [
+      "tables",
+      "passages"
+    ]
+  },
+  {
+    "instruction": "the release date plus the title and summary",
+    "fields": [
+      "title",
+      "summary",
+      "publication_timestamp"
+    ]
+  },
+  {
+    "instruction": "who owns this website",
+    "fields": []
+  },
+  {
+    "instruction": "forward the web page",
+    "fields": []
+  },
+  {
+    "instruction": "register a new user",
+    "fields": []
+  },
+  {
+    "instruction": "show a photograph",
+    "fields": []
+  },
+  {
+    "instruction": "change the colour",
+    "fields": []
+  },
+  {
+    "instruction": "please print this document",
+    "fields": []
+  },
+  {
+    "instruction": "add a bookmark",
+    "fields": []
+  },
+  {
+    "instruction": "is there a contact number",
+    "fields": []
+  },
+  {
+    "instruction": "schedule an appointment",
+    "fields": []
+  },
+  {
+    "instruction": "calculate the word count",
+    "fields": []
   }
 ]

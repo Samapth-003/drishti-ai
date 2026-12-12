@@ -1,0 +1,55 @@
+{
+  "instructions": 35,
+  "exact_sets": 32,
+  "correct_labels": 29,
+  "false_positives": 1,
+  "false_negatives": 2,
+  "micro_f1": 0.9508196721311475,
+  "precision": 0.9666666666666667,
+  "recall": 0.9354838709677419,
+  "correct_abstentions": 10,
+  "unsupported": 10,
+  "median_plan_ms": 0.031,
+  "errors": [
+    {
+      "instruction": "What's the gist of this release?",
+      "expected": [
+        "summary"
+      ],
+      "predicted": []
+    },
+    {
+      "instruction": "Retrieve its title and the tables.",
+      "expected": [
+        "tables",
+        "title"
+      ],
+      "predicted": [
+        "summary",
+        "tables",
+        "title"
+      ]
+    },
+    {
+      "instruction": "Return the heading plus the matching excerpts.",
+      "expected": [
+        "passages",
+        "title"
+      ],
+      "predicted": [
+        "title"
+      ]
+    }
+  ],
+  "static": {
+    "pages": 12,
+    "expected": 14,
+    "returned": 14,
+    "correct": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "evidence_supported": 14,
+    "coverage": 1.0
+  }
+}

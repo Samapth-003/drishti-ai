@@ -8,9 +8,9 @@ from .html import FIELDS
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Extract evidence-backed fields from static HTML.")
+    parser = argparse.ArgumentParser(description="Extract evidence-backed fields from HTML or supported documents.")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--file", help="Path to a UTF-8 HTML file")
+    source.add_argument("--file", help="Path to an HTML, CSV, JSON or PDF file")
     source.add_argument("--url", help="Public HTTPS page")
     parser.add_argument("--query", default="", help="Words or a request used to rank passages and filter tables")
     planner = parser.add_mutually_exclusive_group()
@@ -21,7 +21,11 @@ def main():
     args = parser.parse_args()
     try:
         from .observations import Observations
-        result = extract(observations=Observations(args.state) if args.state else None, render_local=args.render_local, url=args.url, file=args.file, fields=args.fields, instruction=args.instruction, query=args.query)
+        result = extract(
+            observations=Observations(args.state) if args.state else None,
+            render_local=args.render_local, url=args.url, file=args.file,
+            fields=args.fields, instruction=args.instruction, query=args.query,
+        )
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, ensure_ascii=True))

@@ -1,9 +1,15 @@
-# Executed verification
+# Verification of 0.3.0
 
-CPython 3.12.16 with installed API and document extras: 48 passed, 1 optional Chromium test skipped (49 discovered). With the browser test explicitly enabled, the real render did not pass because Chromium could not be installed. CPython 3.13.5 with stdlib only: 43 passed, 6 optional cases skipped.
+56 passed and 1 optional browser case skipped under Python 3.12.16. Python 3.13.5 passed 51 and skipped 6 optional cases in the standard-library environment.
 
-The integration demo used real HTTP on loopback, fixture site navigation, a fresh SQLite database and a simulated endpoint outage after server shutdown. It checked a retry, recovered strategy, isolation of the optional service and evidence-backed success without the service.
+The real Chromium fixture is opt-in. An explicit attempt failed here because no local sandboxed Chromium runtime was installed. Simulated DOM fallback, merge and timeout cases ran separately. The loopback integration stored evidence, replayed the same task ID, reused a saved route on the next traversal and finished a local extraction during a service outage.
 
-Source line execution: 889/1040 (85.5%) on CPython 3.12 x86-64 Linux. The included stdlib measurement counts executed bytecode line locations across the unittest runner and non-isolated Python child processes. Isolated workers are included in the denominator. This measure differs from branch coverage.
+The old journal retained the original page digest and returned exact after upgrading the CLI. The installed model returned the expected title and offset-aware publication timestamp.
 
-Base wheels were built from source and exercised from a clean virtual environment. See `benchmarks/` for evaluation outputs. The configured GitHub Actions matrix and Docker image have not been executed here. ARM64 Windows requires native validation.
+The source-line probe measured 1007/1161 executable line locations (86.7%) on Linux x86-64, CPython 3.12.16. The included script measures CPython bytecode line-table execution in the test runner and non-isolated child processes. The count includes isolated workers in the denominator. This metric measures source-line execution only.
+
+The core package was installed without network access in an isolated virtual environment. Both wheels produced the same evaluation counts as their respective source trees. A native Windows ARM64 run and the hosted CI matrix for the modified build remain pending.
+
+### Previous hosted baseline
+
+The [v0.2.0 GitHub Actions run](https://github.com/Samapth-003/drishti-ai/actions/runs/48855551830) passed the Windows and Linux Python 3.12/3.13 matrix and the sandboxed inline-JavaScript Chromium fixture on Ubuntu 22.04. That run does not validate the v0.3.0 commit or native Windows ARM64, Docker, or live-site behavior.

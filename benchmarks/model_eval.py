@@ -11,8 +11,8 @@ from drishti.intent import plan
 DATA = Path(__file__).resolve().parents[1]/"datasets"
 
 
-def run():
-    rows = json.loads((DATA/"intent_test.json").read_text(encoding="utf-8"))
+def run(split="test"):
+    rows = json.loads((DATA/f"intent_{split}.json").read_text(encoding="utf-8"))
     train_dev = [r["instruction"] for split in ("train","dev") for r in
                  json.loads((DATA/f"intent_{split}.json").read_text(encoding="utf-8"))]
     assert set(train_dev).isdisjoint(r["instruction"] for r in rows)
@@ -55,4 +55,7 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(),indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=("test", "challenge"), default="test")
+    print(json.dumps(run(parser.parse_args().split), indent=2))

@@ -1,9 +1,9 @@
 {
   "tasks": 100,
   "complete": 100,
-  "mean_cpu_ms": 1.737,
-  "mean_wall_ms": 1.737,
-  "peak_traced_python_bytes": 2977638,
+  "mean_cpu_ms": 1.823,
+  "mean_wall_ms": 1.823,
+  "peak_traced_python_bytes": 3068235,
   "paid_api_calls": 0,
   "network_requests": 0
 }

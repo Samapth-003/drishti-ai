@@ -6,8 +6,8 @@ from time import monotonic
 from urllib.parse import urljoin, urlsplit
 
 from .engine import _decode
-from .html import Document, _cosine, _text, _tokens, elements, extract_fields, FIELDS
-from .observations import signature
+from .html import Document, _cosine, _text, _tokens, elements, fields_from_document, FIELDS, NAVIGATION
+from .observations import structure_hash
 from .policy import ExtractionError, canonical_url, fetch_html
 
 
@@ -47,13 +47,15 @@ def discover(url, query, *, fields=("passages",), order="priority", max_pages=4,
             document.feed(text)
             document.close()
             if root_dom is None and current==start:
-                root_dom = signature(text)[0]
+                root_dom = structure_hash(document)
                 if observations:
                     cached_path = observations.route(start,goal,root_dom)
                 if memory and not cached_path:
                     cached_path = memory.route(start,goal,root_dom)
-            data, evidence = extract_fields(text,query,fields)
-            relevant = _cosine(terms,_text(document.root))>0
+            data, evidence = fields_from_document(document, query, fields)
+            # A matching menu label is a route hint, not evidence for the current page.
+            content = _text(document.root, exclude=NAVIGATION | {"a"})
+            relevant = _cosine(terms, content) > 0
             if relevant and len(data)==len(fields):
                 matches.append({"url":final,"data":data,"evidence":evidence,
                                 "sha256":hashlib.sha256(body).hexdigest(),"path":path})
