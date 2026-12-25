@@ -30,6 +30,10 @@ def _json_values(obj, path="", depth=0):
             yield from _json_values(value,path+"/"+escaped,depth+1)
     elif obj is not None:
         value = obj if isinstance(obj,str) else json.dumps(obj,allow_nan=False)
+        try:
+            (path+value).encode("utf-8")
+        except UnicodeEncodeError:
+            return  # An unpaired surrogate cannot be stored or returned as UTF-8 evidence.
         yield path or "",value[:1000]
 
 

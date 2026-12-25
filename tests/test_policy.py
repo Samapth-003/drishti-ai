@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from drishti.policy import (
-    ExtractionError, Response, _read_response, canonical_url, fetch_html, public_address, resolve_public,
+    ExtractionError, Response, _read_response, _robots_allows, canonical_url, fetch_html, public_address, resolve_public,
 )
 
 
@@ -57,6 +57,13 @@ class AccessPolicyTests(unittest.TestCase):
         final, body, _ = fetch_html("https://example.com/%64raft-public", transport)
         self.assertEqual(final, "https://example.com/%64raft-public")
         self.assertEqual(body, b"title")
+
+    def test_empty_disallow_closes_the_robots_group(self):
+        # A common file: everyone may crawl, one named bot may not.
+        rules = b"User-agent: *\nDisallow:\n\nUser-agent: OtherBot\nDisallow: /\n"
+        self.assertTrue(_robots_allows(rules, "/news"))
+        shared = b"User-agent: *\nUser-agent: OtherBot\nDisallow: /private\n"
+        self.assertFalse(_robots_allows(shared, "/private"))
 
     def test_refuses_unsupported_robots_rate_directive(self):
         transport = Mock(return_value=Response(200, {}, b"User-agent: *\nCrawl-delay: 20\n"))

@@ -77,14 +77,13 @@ docker run --rm drishti-ai --url https://example.com/ --field title
 - For a failed or partial URL extraction, inspect `error`, `missing_fields`
   and `steps` in the output. Some sites need a browser or restrict crawl access.
 
-## Offline wheel install and evaluation
+## Install and evaluation
 
-From the extracted project folder in PowerShell:
+From the project folder in PowerShell:
 
 ```powershell
 py -3 -m venv .venv
-$wheel = (Get-ChildItem dist/*-0.3.0-*.whl).FullName
-.\.venv\Scripts\python.exe -m pip install --no-index $wheel
+.\.venv\Scripts\python.exe -m pip install .
 .\.venv\Scripts\python.exe scripts/check.py
 .\.venv\Scripts\python.exe benchmarks/model_eval.py
 ```
@@ -93,4 +92,4 @@ Run `python scripts/train.py` from this project to refit the included parameters
 
 The downloadable source snapshot is a development build based on `Samapth-003/drishti-ai` at `42ecc4aaf1c712b5ffebd8cbcc50bb90fdbc5f1d`. Changes and remaining release gates are tracked in [PROGRESS.md](PROGRESS.md).
 
-The source ZIP also includes `repository.bundle`, with local commits for this development snapshot. To open that history, use `git clone -b development-0.3 repository.bundle my-checkout`. The prebuilt wheel is in the ZIP under `dist/`.
+The release ZIP also includes `repository.bundle`, with local commits for this development snapshot, and a prebuilt wheel under `dist/`. Neither file is stored in the GitHub repository. With the ZIP, use `git clone -b development-0.3 repository.bundle my-checkout` to open that history, or `python -m pip install --no-index` with the wheel's path to install offline.

@@ -2,6 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 import importlib.util
+import json
 import sys
 import unittest
 from drishti import extract
@@ -47,3 +48,11 @@ class DocumentTests(TestCase):
             self.assertEqual(extract(file=p)["error"]["code"],"document_limit")
             p.write_bytes(b'\xff')
             self.assertEqual(extract(file=p)["error"]["code"],"invalid_document")
+
+    def test_json_with_an_unpaired_surrogate_stays_encodable(self):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"broken.json"
+            p.write_text('{"a":"canal \\ud800 report","b":"canal opened"}',encoding="utf-8")
+            result=extract(file=p,query="canal",fields=["passages"])
+            self.assertEqual(result["data"]["passages"],["canal opened"])
+            json.dumps(result,ensure_ascii=False).encode("utf-8")

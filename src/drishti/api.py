@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import os
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .engine import extract
@@ -37,6 +38,10 @@ def create_app(token=None):
             raise HTTPException(401,"Valid bearer token required.")
     app=FastAPI(title="DRISHTI",version="0.3.0",dependencies=[Depends(auth)])
     from .policy import ExtractionError
+
+    @app.exception_handler(UnicodeError)
+    async def invalid_text(request,exc):
+        return JSONResponse(status_code=422,content={"detail":"The request contains text that is not valid Unicode."})
 
     @app.post("/v1/extract")
     def extract_url(body:ExtractRequest):
