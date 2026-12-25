@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sqlite3
 
 from .engine import extract
 from .html import FIELDS
@@ -26,7 +27,7 @@ def main():
             render_local=args.render_local, url=args.url, file=args.file,
             fields=args.fields, instruction=args.instruction, query=args.query,
         )
-    except ValueError as error:
+    except (ValueError, OSError, sqlite3.Error) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, ensure_ascii=True))
     return 1 if result["validation_status"] == "error" else 0

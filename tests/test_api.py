@@ -29,3 +29,12 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(c.post("/v1/extract",json={**base,"fields":["invalid"]},headers=headers).status_code,422)
             with patch("drishti.navigation.fetch_html",return_value=(base["url"],b"<p>river rose</p>","text/html")):
                 self.assertEqual(c.post("/v1/discover",json=base,headers=headers).json()["status"],"found")
+
+    def test_invalid_unicode_is_a_client_error(self):
+        from fastapi.testclient import TestClient
+        from drishti.api import create_app
+        token=secrets.token_hex(20)
+        with TestClient(create_app(token)) as c:
+            headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"}
+            for body in (r'{"url":"https://example.org","query":"\ud800"}',r'{"url":"https://example.org","fields":"\ud800"}'):
+                self.assertEqual(c.post("/v1/extract",content=body,headers=headers).status_code,422)

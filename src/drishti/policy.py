@@ -158,7 +158,7 @@ def _normalize_robot_path(value):
 
 
 def _rules(text):
-    agents, entries = [], []
+    agents, entries, has_rules = [], [], False
     for line in text.splitlines():
         key, separator, value = line.split("#", 1)[0].partition(":")
         if not separator:
@@ -167,12 +167,15 @@ def _rules(text):
         if key == "user-agent":
             if not value:
                 continue
-            if entries:
+            if has_rules:
                 yield agents, entries
-                agents, entries = [], []
+                agents, entries, has_rules = [], [], False
             agents.append(value.lower())
-        elif agents and key in {"allow", "disallow", "crawl-delay", "request-rate"} and value:
-            entries.append((key, value))
+        elif agents and key in {"allow", "disallow", "crawl-delay", "request-rate"}:
+            # An empty Disallow permits everything, and it still closes the list of agents.
+            has_rules = True
+            if value:
+                entries.append((key, value))
     if agents:
         yield agents, entries
 
